@@ -115,8 +115,44 @@ Steps:
 2. Start compress.Error: "Invalid path/permission"; no partial archive created.
 
 
+Test case 11: Cancel during compression progress.
+
+Priority: High
+
+Steps:
+1. Select large folder (~200MB).
+2. Start process.
+3. Hit Cancel compression mid-progress.
+
+Expected Result:
+A popup dialog appears, asking for confirmation to cancel compression.
+Progress bar resets to 0%; no partial file created; UI responsive.
+
+
+Test case 12: Pause during compression progress
+
+Priority: High
+
+Steps:
+1. Select large folder (~200MB).
+2. Start process.
+3. Hit Pause compression mid-progress.
+
+Expected Result:
+Progress bar pauses at current percentage; no new partial file created; UI responsive.
+
+4. Hit Resume compression mid-progress.
+
+Expected Result:
+Progress bar resumes at current percentage; UI responsive, compression done, files intact.
+
+---------------------
+
 Pass/Fail Criteria
 
 Pass: All high-priority cases succeed; 80%+ overall.
 Fail: Crashes, data loss, or unhandled errors.
 Edge Cases: Test cancel mid-process (progress resets, no partial file); multi-select drag-drop; resume interrupted compression (if supported).
+
+
+
